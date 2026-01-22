@@ -25,5 +25,10 @@ export const rateLimiter = asyncHandler(async (req, res, next) => {
     throw AppError("Rate limit exceeded", 429);
   }
 
+  apiKey.usageCount += 1;
+  apiKey.lastUsedAt = new Date();
+
+  await apiKey.save();
+
   next();
 });
