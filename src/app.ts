@@ -6,14 +6,20 @@ import errorHandler from "./middlewares/errorHandler.js";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+import apiKeyRoute from "./routes/apiKey.routes.js";
+
 dotenv.config();
 
 connectDb();
 connectRedis();
 
+app.use(express.json());
+
 app.get("/", (_req, res) => {
   res.send("API Key Service is running...");
 });
+
+app.use("/api/keys", apiKeyRoute);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server is running on ${PORT}`);
